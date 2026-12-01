@@ -2094,7 +2094,7 @@ function startMode(mode) {
   $("examChrome").style.display = "block";
   $("examScroll").style.display = "block";
   $("examBottom").style.display = "flex";
-  if (!window._barAdLoaded && getComputedStyle($("barAd")).display !== "none") { window._barAdLoaded = true; (adsbygoogle = window.adsbygoogle || []).push({}); }
+  try { if (!window._barAdLoaded && getComputedStyle($("barAd")).display !== "none") { window._barAdLoaded = true; (adsbygoogle = window.adsbygoogle || []).push({}); } } catch (err) { /* ad errors must never block the exam */ }
   stopTimer();
   if (mode === "exam") { timerSeconds = 90 * 60; startTimer(); }
   else { $("examTimerText").textContent = "Practice mode"; }
